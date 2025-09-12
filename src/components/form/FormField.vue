@@ -25,8 +25,8 @@ const handlePassVisible = () => (isHiddenPassword.value = !isHiddenPassword.valu
 </script>
 
 <template>
-  <td class="form-field" v-bind="{ ...(spanned ? { colspan: 2 } : {}) }">
-    <select v-model="model" class="form-select" v-if="type === 'select'" :id>
+  <td class="form-field pb-1" v-bind="{ ...(spanned ? { colspan: 2 } : {}) }">
+    <select v-model="model" class="form-select" :class="!valid && 'form-input_error'" v-if="type === 'select'" :id>
       <option v-for="(value, i) in options" :key="`${value}-${i}`" :value>{{ value }}</option>
     </select>
 
@@ -37,6 +37,7 @@ const handlePassVisible = () => (isHiddenPassword.value = !isHiddenPassword.valu
         :type="isHiddenPassword ? 'password' : 'text'"
         v-model="model"
         class="form-input"
+        :class="!valid && 'form-input_error'"
       />
       <AppIcon
         v-show="isHiddenPassword"
@@ -52,7 +53,7 @@ const handlePassVisible = () => (isHiddenPassword.value = !isHiddenPassword.valu
       />
     </div>
 
-    <input class="form-input" v-else :id :placeholder v-model="model" />
+    <input class="form-input" :class="!valid && 'form-input_error'" v-else :id :placeholder v-model="model" />
   </td>
 </template>
 
@@ -76,7 +77,7 @@ const handlePassVisible = () => (isHiddenPassword.value = !isHiddenPassword.valu
   background-color: white;
 }
 
-.input-error {
+.form-input_error {
   border-color: #dc3545 !important;
   background-color: #fff5f5;
 }

@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import { useAccountStore } from '@/stores'
 
+const { addBufferAccount } = useAccountStore()
 </script>
 
 <template>
   <header class="header">
     <h1 class="header__title">Учетные записи</h1>
     <button
-      @click="() => console.log('clicked')"
+      @click="addBufferAccount"
       type="button"
       class="button header__button"
       title="Добавить учетную запись"

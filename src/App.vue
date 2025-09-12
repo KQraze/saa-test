@@ -1,14 +1,26 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue'
 import AppHint from '@/components/AppHint.vue'
+import AccountItem from '@/components/account/AccountItem.vue'
 import { useAccountStore } from '@/stores'
 import { storeToRefs } from 'pinia'
-import AccountItem from '@/components/account/AccountItem.vue'
 import { computed } from 'vue'
+import type { Account } from '@/types'
 
 const { accounts, bufferAccounts } = storeToRefs(useAccountStore())
+const { addAccount, updateAccount, isBufferedAccount, removeBufferAccount, removeAccount } = useAccountStore()
 
 const allAccounts = computed(() => [...accounts.value, ...bufferAccounts.value])
+
+const handleUpdateAccount = (data: Account) => {
+  if (isBufferedAccount(data.id)) addAccount(data)
+  else updateAccount(data.id, data)
+}
+
+const handleDeleteAccount = (id: string) => {
+  if (isBufferedAccount(id)) removeBufferAccount(id)
+  else removeAccount(id)
+}
 </script>
 
 <template>
@@ -27,7 +39,13 @@ const allAccounts = computed(() => [...accounts.value, ...bufferAccounts.value])
           </tr>
         </thead>
         <tbody>
-          <AccountItem v-for="item in allAccounts" :key="item.id" :item />
+          <AccountItem
+            v-for="item in allAccounts"
+            :key="item.id"
+            :item
+            @update="handleUpdateAccount"
+            @delete="() => handleDeleteAccount(item.id)"
+          />
         </tbody>
       </table>
     </main>
